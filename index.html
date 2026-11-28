@@ -21,31 +21,66 @@
 					  <ul id="nav_div" class="navbar-nav me-auto mb-2 mb-lg-0">
 						
 					  </ul>
-					<form class="d-flex" role="search">
-						<input style="font-size: 18px;" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-						<button style="font-size: 18px;" class="btn btn-outline-light" type="submit"><img src="assets/images/search.svg" class="bi bi-search"/></button>
-					</form>
 					</div>
-					<button style="margin-left: 5px;" class="btn btn-secondary">
+					<div id="search_holder2" class="search-container position-relative">
+						<input id="search" class="form-control me-2" type="search" placeholder="Search..." aria-label="Search"/>
+						<div id="search-results" class="search-results">
+
+						</div>
+					</div>	
+					<a href="cart" style="margin-left: 5px;" class="btn btn-secondary position-relative">
 						<i class="bi bi-cart"></i> Cart
-					</button>
+						<span id="cart_badge" class="visually-hidden position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+							
+						</span>
+					</a>
 				  </div>
 				</nav>			
 		</header>
-
+		
 		<div id="page" class="flex-grow-1 max_size mx-auto">
 
 		</div>
 
 		<footer>
-			<div class="max_size" id="inner_footer">
-				<div id="logo_holder">
-					<img id="logo_img" src="assets/images/bark_logo.png">
-					<p class="text-wrap" id="logo_title">BARK</p>
+			<div class="max_size d-flex" id="inner_footer">
+				<div>
+					<h5>Bark Comics</h5>
+					<div class="d-flex">
+						<div id="logo_holder">
+							<img id="logo_img" src="assets/images/bark_logo.png">
+							<p id="logo_title">BARK</p>
+						</div>
+						<p id="copyright">&copy;Copyright 2026 Bark Comics, All rights reserved.</p>
+					</div>
 				</div>
-				<p id="copyright">&copy;Copyright 2026 Bark Comics, All rights reserved.</p>
+				<div>
+					<h5>Contact</h5>
+					<p style="margin-bottom: 0px;">Adress: Zdravka Čelara 16, 11000 Belgrade, Serbia</p>
+					<p style="margin-bottom: 0px;">Phone: 545 4545 4545</p>
+					<a href="contact" class="text-decoration-none text-dark"><i class="bi bi-map"></i> Map location</a>
+				</div>
+				<div id="open_lib_holder">
+					<h5>Open Library</h5>
+				   	<a target="_blank" href="https://openlibrary.org"><img id="open_lib_logo" src="assets/images/openlib.svg"></a>
+				   	<p style="margin-top: 5px;">Almost all data is used from Open Library.<br>All book covers from Open Library.</p>
+				</div>
 			</div>
 		</footer>
+
+		<div class="toast-container position-fixed bottom-0 end-0 p-3">
+			<div id="cart_toast" class="toast" role="alert">
+				<div id="toast_header" class="toast-header d-flex">
+					<div class="d-flex">
+						<i class="bi bi-cart-check-fill text-success me-2"></i>		
+					</div>
+					<button class="btn-close" data-bs-dismiss="toast"></button>
+				</div>
+				<div class="toast-body bg-dark text-white">
+					Your comic was added to the cart!
+				</div>
+			</div>
+		</div>
 
 		<script src="assets/js/functions.js"></script>
 		<script src="assets/js/logic.js"></script>
