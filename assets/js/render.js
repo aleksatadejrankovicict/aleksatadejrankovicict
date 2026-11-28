@@ -12,7 +12,7 @@ function renderNav(data)
 
 	for(let i = 0; i < data.length; i++)
 	{
-		write += `<li class="nav-item"><a class="nav-link" href="`+data[i].href+`">`+data[i].name+`</a>`;
+		write += `<li class="nav-item"><a class="nav-link" href="?view=`+data[i].href+`">`+data[i].name+`</a>`;
 	}
 
 	navDiv.innerHTML = write;
