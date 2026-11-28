@@ -27,6 +27,266 @@ html
 body
 {
 	margin: 0;
+	padding-right: 0 !important;
+}
+
+#map
+{
+	padding: 0px;
+	border: 1px solid #f1f1f1;
+}
+
+.author_card
+{
+	max-width: fit-content;
+	margin: auto;
+	margin-top: 25px;
+	padding: 0px;
+}
+
+.author_card img
+{
+	border-radius: 5px;
+	margin-bottom: 10px;
+	border: 1px solid #f8f8f8;
+}
+
+.bb_word
+{
+	width: 270px;
+}
+
+#cart_empty_message
+{
+	text-align: center;	
+}
+
+.comics_row
+{
+	padding-left: 100px;	
+	padding-right: 100px;
+	justify-content: space-between;
+}
+
+.home_news_row
+{
+	width: 100%;
+	background-color: #1a1a1a;
+}
+
+.news_image_grid
+{
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: repeat(2, 240px);
+	gap: 10px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+.bottom_row
+{
+	margin-bottom: 100px;
+}
+
+#toast_header
+{
+	justify-content: space-between;
+}
+
+.cart_toast_table
+{
+	width: 100%;
+	border-collapse: collapse;
+	color: white;
+}
+
+.cart_toast_table th,
+.cart_toast_table td
+{
+	padding: 6px 10px;
+	text-align: left;
+}
+
+.cart_toast_table td
+{
+	text-align: right;
+}
+
+.cart_toast_table th
+{
+	width: 100px;
+	font-weight: 100;
+}
+
+.cart_toast_table tr:first-child
+{
+	border-bottom: 1px solid #555;
+}
+
+#customer_info
+{
+	border-right: 1px solid #c9c9c9;
+	padding: 10px;
+	padding-right: 20px;	
+}
+
+#cart_items
+{
+	padding: 10px;
+	padding-left: 20px;
+}
+
+#cart_holder
+{
+	padding: 10px;
+}
+
+.line
+{
+	width: 100%;
+	border: 1px solid #c9c9c9;
+}
+
+.news_card
+{
+	position: relative;
+	background-size: cover;
+	background-position: center;
+	overflow: hidden;
+	display: flex;
+	align-items: end;
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.news_image_grid div
+{
+	overflow: hidden;
+}
+
+.news_left_top
+{
+	background-image: url("../images/board_game.jpg");
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.news_left_bottom
+{
+	background-image: url("../images/winter_sale.jpg");
+	grid-column: 1;
+	grid-row: 2;
+}
+
+.news_right
+{
+	background-image: url("../images/suprise_treasure.jpg");
+	grid-column: 2;
+	grid-row: 1 / 3;
+}
+
+.news_text
+{
+	position: relative;
+	z-index: 1;
+	color: white;
+}
+
+.news_card::before
+{
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.5) 35%, transparent 75%);
+}
+
+#books_sort
+{
+	margin-left: 10px;
+}
+
+#search_holder2
+{
+	width: 480px;
+}
+
+.sr_right
+{
+	width: 85%;
+
+}
+
+.sr_author
+{
+	margin: 0px;
+}
+
+.sr_title
+{
+	margin-bottom: 1px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	max-width: 300px;
+}
+
+.sr_left
+{
+	width: 15%;	
+	margin-right: 10px;
+}
+
+.sr_left img
+{
+	height: 80px;
+	border-radius: 4px;
+	width: 100%;
+}
+
+.search_result
+{
+	border-bottom: 1px solid #dee2e6;
+	padding: 10px;
+}
+
+.search_result2
+{
+	border-bottom: 1px solid #dee2e6;
+	padding: 10px;
+}
+
+.search_result:hover
+{
+	background-color: #d6e6fc;
+	cursor: pointer;
+}
+
+.search_footer
+{
+	display: flex;
+	justify-content: flex-end;
+	padding: 10px;
+}
+
+.sr_author
+{
+	font-size: 14px;	
+	color: gray;
+}
+
+.search-results
+{
+	display: none;
+	position: absolute;
+	margin-top: 10px;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	background: white;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	z-index: 100;
 }
 
 header
@@ -37,15 +297,89 @@ header
 footer
 {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	padding: 10px;
 	background-color: #f8f9fa;
+}
+
+#search_button
+{
+	background-color: white;
+	width: 300px;
+	display: flex;
+	justify-content: space-between;
+	color: black;
+	border: 1px solid #dee2e6;
+	transition: transform 0.2 ease;
+}
+
+#search_button:hover
+{
+	background-color: #fdfdfd;
+}
+
+#search_button:active
+{
+	transform: scale(0.99);
+}
+
+.detail_description
+{
+	font-size: 18px;
+}
+
+.detail_price_holder
+{
+	font-size: 17px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	line-height: 1.2;
+	padding: 5px 12px;
+}
+
+.comic_original_price
+{
+	font-size: 12px;
+	text-decoration: line-through;
+	color: #787878;
+}
+
+.detail_discount_holder
+{
+	font-size: 20px;
 }
 
 .card
 {
 	position: relative;
 	overflow: hidden;
+}
+
+.table th
+{
+	width: 30%;
+	font-weight: 100;
+}
+
+#open_lib_logo
+{
+	height: 80px;
+}
+
+.p_something
+{
+	font-size: 14px;
+	width: 100%;	
+	font-style: italic;
+	text-align: center;
+	background-color: #fafafa;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	padding-left: 4px;
+	padding-right: 4px;
 }
 
 .card_overlay
@@ -129,7 +463,7 @@ footer
 	width: 100%;
 }
 
-.book_button_holder button
+.book_button_holder button, .book_button_holder a
 {
 	border-radius: 0;
 	width: 100%;
@@ -210,13 +544,18 @@ footer
 {
 	width: 1300px;
 	margin: auto;
+	justify-content: space-between;
+}
+
+#open_lib_holder
+{
+	margin-left: 30px;
 }
 
 #copyright
 {
-	margin-bottom: 0px;
-	margin-top: 5px;
-	width: 219px;
+	width: 200px;
+	margin-left: 10px;	
 }
 
 .max_size
@@ -244,7 +583,8 @@ footer
 
 #logo_title_nav
 {
-	font-family: fface;
+	
+font-family: fface;
 	font-size: 40px;
 	color: #212529;
 }
@@ -253,16 +593,17 @@ footer
 {
 	font-family: fface;
 	margin: 0px;
-	padding: 1px;
 	font-size: 22px;
 	border-top: 6px solid black;
 	text-align: center;
+
 }
 
 #logo_holder
 {
 	width: 70px;
 	border: 7px solid black;
+	height: 130px;
 }
 
 .navbar
@@ -273,4 +614,147 @@ footer
 .price_holder_hover
 {
 	border-radius: 0px !important;
+}
+
+.r_price span span
+{
+	font-size: 10px;
+}
+
+.min-width-fit
+{
+	min-width: fit-content;
+}
+
+.r_price span
+{
+	font-size: 14px;
+	padding: 4px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+#load_into_caro .carousel-item
+{
+	padding-left: 10%;
+	padding-right: 10%;
+}
+
+#load_into_caro .carousel-item.active
+{
+	
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#load_into_caro .carousel-item > div
+{
+	display: flex;
+	justify-content: space-between;
+}
+
+.car_content
+{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	position: relative;
+}
+
+.car_left
+{
+	padding: 40px;
+	width: 70%;
+}
+
+.text-ellipsis
+{
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.desc
+{
+	color: #dfdfdf;
+}
+
+.author_name
+{
+	font-size: 18px;
+	font-style: italic;
+	color: gray;
+}
+
+.home_title_row
+{
+	margin: auto;
+	width: 100%;
+	text-align: center;
+	padding: 10px;
+	background-color: black;
+	color: white;
+	box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+}
+
+.home_title_row_white
+{
+	margin: auto;
+	width: 100%;
+	text-align: center;
+	padding: 10px;
+	color: black;
+}
+
+.car_right
+{
+	width: 30%;
+	height: 440px;
+}
+
+.car_right img
+{
+	width: 100%;
+	height: 100%;
+	object-fit: fill;
+}
+
+#home_caro
+{
+	background-color: #1a1a1a;
+	color: #f5f5f5;
+}
+
+.cart_item
+{
+	justify-content: space-between;	
+}
+
+.cart_holder_two
+{
+	justify-content: space-between;
+}
+
+.total_price_div
+{
+	align-content: center;
+	justify-content: space-between;
+}
+
+.cr_left img
+{
+	width: 70px;
+}
+
+.d_quanity_class
+{
+	flex: 0 0 70px;
+}
+
+.cart_item:hover
+{
+	background-color: white;
+	cursor: default;
 }
