@@ -11,6 +11,14 @@ function getById(element)
 	return document.getElementById(element);
 }
 
+function getCurrentBookId()
+{
+	let params = new URLSearchParams(window.location.search);
+	let bookId = parseInt(params.get("book_id"));
+	
+	return bookId;
+}
+
 function getCurrentStorePage()
 {
 	let params = new URLSearchParams(window.location.search);
@@ -21,6 +29,49 @@ function getCurrentStorePage()
 	return page;
 }
 
+function isLocalStorageClear()
+{
+	if(getStorageQuanity()) return false;
+	else					return true;
+}
+
+function getStorageQuanity()
+{
+	let total = Number(localStorage.getItem("totalQuanity"));	
+	if(total) return total;
+	else 	  return 0;
+}
+
+function getComicAuthor(authorId, authors)
+{
+	return authors.find(a => a.id == authorId).name;		
+}
+
+function getComicPriceDiv(comic)
+{
+	let priceHolder = "";
+	if(comic.discount_percent != 0)
+	{
+		let price = calculatePrice(comic.discount_percent, comic.price);
+		priceHolder = `<span class="input-group-text detail_discount_holder">-${comic.discount_percent}%</span>
+										   <span class="input-group-text detail_price_holder">${price.toFixed(2)}&euro; 
+						   					<span class="comic_original_price">${comic.price.toFixed(2)}&euro;</span>
+										   </span>`;	
+	}
+	else
+	{
+		priceHolder = `<span style="height: 39px;" class="input-group-text detail_price_holder">${comic.price.toFixed(2)}&euro;</span>`;
+	}
+
+	return priceHolder;
+}
+
+function doesCartItemExist(comicId)
+{
+	if(localStorage.getItem(comicId)) return true;
+	else return false;
+}
+
 function changePerPage(count)
 {
     let currentItemsPerPage = parseInt(sessionStorage.getItem("itemsPerPage"));
@@ -28,7 +79,7 @@ function changePerPage(count)
 
     let newPage = Math.ceil((currentItemsPerPage * (currentPage - 1) + 1) / count);
 
-    history.pushState(null, "", "/?view=store&page=" + newPage);
+    history.pushState(null, "", "/store?page=" + newPage);
 
     sessionStorage.setItem("itemsPerPage", count);
 
@@ -103,6 +154,11 @@ function ajaxCallBack(url, type, method, callback)
 function calculatePrice(discount, price)
 {
 	return price - (price * discount / 100);
+}
+
+function clearCart()
+{
+	localStorage.clear();
 }
 
 function applyStoreFilters(data, filters)
