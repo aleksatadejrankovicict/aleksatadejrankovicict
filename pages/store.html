@@ -29,10 +29,10 @@
 				</div>
 			</div>
 			<div class="mb-2">
-				<button type="button" id="apply_filter_button" style="width: 100%;" class="btn btn-dark">Apply Filters</button>
+				<button type="button" id="apply_filter_button" style="width: 100%;" class="btn btn-light border">Apply Filters</button>
 			</div>
 			<div class="mb-2">
-				<button type="button" id="reset_filter_button" style="width: 100%;" class="btn btn-dark">Reset Filter</button>
+				<button type="button" id="reset_filter_button" style="width: 100%;" class="btn btn-light border">Reset Filter</button>
 			</div>
 		</div>
 
@@ -40,11 +40,11 @@
 			<div class="container">
 				<div class="row align-items-center">
 					<div class="col">
-						<h5 style="margin: 0px;">Books</h5>
+						<h5 style="margin: 0px;">Products</h5>
 					</div>
-					<div class="col-auto">
+					<div class="col-auto d-flex">
 						<div class="dropdown" id="per_store_page">
-							<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+							<button class="btn btn-light dropdown-toggle border" data-bs-toggle="dropdown" aria-expanded="false">
 								Per Page
 							</button>
 							<ul class="dropdown-menu dropdown-menu-light">
@@ -54,10 +54,8 @@
 								<li><button class="dropdown-item" type="button" onclick="changePerPage(100)">100</button></li>
 							</ul>
 						</div>
-					</div>
-					<div class="col-auto d-flex">
 						<div class="dropdown" id="books_sort">
-							<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+							<button class="btn btn-light dropdown-toggle border" data-bs-toggle="dropdown" aria-expanded="false">
 								Sort</button>
 							<ul class="dropdown-menu dropdown-menu-light">
 								<li><button class="dropdown-item" type="button" value="price_asc">Lower price first</button></li>
@@ -66,7 +64,7 @@
 								<li><button class="dropdown-item" type="button" value="new_dsc">Newer first</button></li>
 							</ul>
 						</div>
-						<button type="button" id="reset_sort_button" style="margin-left: 10px;" class="btn btn-light">Reset Sort</button>
+						<button type="button" id="reset_sort_button" style="margin-left: 10px;" class="btn btn-light border">Reset Sort</button>
 					</div>
 				</div>
 			</div>
