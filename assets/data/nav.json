@@ -1,15 +1,15 @@
 [
 	{
 		"name": "Store",
-		"href": "?view=store"
+		"href": "store"
 	},
 	{
 		"name": "Contact",
-		"href": "?view=contact"
+		"href": "contact"
 	},
 	{
 		"name": "About",
-		"href": "?view=about"
+		"href": "about"
 	},
 	{
 		"name": "Documentation",
